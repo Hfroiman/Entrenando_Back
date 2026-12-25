@@ -1,4 +1,18 @@
-export const configuration = {
+import sql from 'mssql/msnodesqlv8.js';
+import dotenv from 'dotenv';
+
+export async function conectar() {
+    try {
+        await sql.connect(config);
+        console.log('Conectado a SQL Server');
+        return sql;
+
+    } catch (error) {
+        console.error('Error de conexión:', error);
+        throw error;
+    }
+}
+export const config = {
     server: 'localhost\\SQLEXPRESS',
     database: 'Entrenamiento',
     options: {
@@ -7,3 +21,6 @@ export const configuration = {
     },
     driver: 'msnodesqlv8'
 };
+
+
+export default sql;
